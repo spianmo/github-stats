@@ -15,16 +15,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # Check out repository under $GITHUB_WORKSPACE, so the job can access it
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
-    # Run using Python 3.8 for consistency and aiohttp
-    - name: Set up Python 3.8
-      uses: actions/setup-python@v4
+    # Ubuntu 26.04 不再提供 Python 3.8，固定使用镜像支持的次版本。
+    - name: Set up Python
+      uses: actions/setup-python@v7
       with:
-        python-version: '3.8'
-        architecture: 'x64'
-
+        python-version: '3.13'
 
     # Install dependencies with `pip`
     - name: Install requirements
